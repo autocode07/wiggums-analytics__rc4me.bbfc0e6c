@@ -52,14 +52,10 @@ def apply(ctx: Dict[str, RcManager], repo: str):
         repo: Target repo with rc files. May be a local repo or reference a
             GitHub repository (e.g. jeffmm/vimrc).
     """
+    # Init rc4me directory variables
     rcmanager = ctx.obj["rcmanager"]
-    # Init repo variables
-    logger.info(f"Getting and setting rc4me config: {repo}")
-    # Clone repo to rc4me home dir or update existing local config repo
-    rcmanager.fetch_repo(repo)
-    # Wait to relink current until after fetching repo, since it could fail if
-    # the git repo doesn't exist or similar.
-    rcmanager.change_current_to_fetched_repo()
+    logger.info(f"Applying rc4me config from repo: {repo}")
+    rcmanager.change_current_to_repo(repo)
 
 
 @cli.command()
