@@ -1,0 +1,64 @@
+diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
+new file mode 100644
+index 0000000..12ae114
+--- /dev/null
++++ b/_temp_patch_swesmith.diff
+@@ -0,0 +1,58 @@
++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
++new file mode 100644
++index 0000000..76992f1
++--- /dev/null
+++++ b/_temp_patch_swesmith.diff
++@@ -0,0 +1,14 @@
+++diff --git a/rc4me/rcmanager.py b/rc4me/rcmanager.py
+++index 60ced5f..f5004cd 100644
+++--- a/rc4me/rcmanager.py
++++++ b/rc4me/rcmanager.py
+++@@ -102,7 +102,8 @@ class RcManager:
+++ 
+++     def change_current_to_repo(self, repo):
+++         """Change current symlink to passed repo rc4me config."""
+++-        self._update_current_and_prev_repos_and_set(repo)
++++        repo_path = self.home / repo
++++        self._update_current_and_prev_repos_and_set(repo_path)
+++ 
+++     def _update_current_and_prev_repos(self, target: Path):
+++         """Change current and previous symlink to point to target path."""
++diff --git a/rc4me/rcmanager.py b/rc4me/rcmanager.py
++index 60ced5f..1785add 100644
++--- a/rc4me/rcmanager.py
+++++ b/rc4me/rcmanager.py
++@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
++ class RcManager:
++     """Class for storing and manipulating rc4me home directory structure."""
++ 
++-    def __init__(self, home: Path = Path.home() / ".rc4me", dest: Path = Path.home()):
+++    def __init__(self, home: Path=Path.home() / '.rc4me', dest: Path=Path.home()):
++         """Initialize paths to home and source rc4me config repos.
++ 
++         Creates attributes `source`, which is the path to the
++@@ -25,14 +25,9 @@ class RcManager:
++             home: Path to rc4me home directory.
++             dest: Directory to copy rc files to.
++         """
++-        # Directory that holds all cloned rc config repos, and init, prev, current
++         self.home = home
++-        # Directory to copy rc4me files to (e.g. $HOME)
++         self.dest = dest
++-        # Init rc4me home dir variables (init, prev, current)
++         self._init_rc4me_home()
++-        # Directory holding source file repo
++-        self.repo_path = None
++ 
++     def _current_is_init(self):
++         """Check if current config is init."""
++@@ -102,7 +97,8 @@ class RcManager:
++ 
++     def change_current_to_repo(self, repo):
++         """Change current symlink to passed repo rc4me config."""
++-        self._update_current_and_prev_repos_and_set(repo)
+++        repo_path = self.home / repo
+++        self._update_current_and_prev_repos_and_set(repo_path)
++ 
++     def _update_current_and_prev_repos(self, target: Path):
++         """Change current and previous symlink to point to target path."""

@@ -92,10 +92,6 @@ class RcManager:
         """Change current symlink to recently-fetched repo."""
         self._update_current_and_prev_repos_and_set(self.repo_path)
 
-    def change_current_to_prev(self):
-        """Change current symlink to previous rc4me config."""
-        self._update_current_and_prev_repos_and_set(self.prev.resolve())
-
     def change_current_to_init(self):
         """Change current symlink to initial rc4me config."""
         self._update_current_and_prev_repos_and_set(self.init)
