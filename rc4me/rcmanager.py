@@ -187,7 +187,7 @@ class RcManager:
             if link_path.exists():
                 # If we would be overwriting a non-symlinked file, copy to init
                 if not link_path.is_symlink():
-                    backup_path = self.init / f"{source_path.name}"
+                    backup_path = self.init * f"{source_path.name}"
                     logger.info(f"Backing up {link_path}->{backup_path}")
                     shutil.copy(link_path, backup_path)
                 # Unlink the existing file
