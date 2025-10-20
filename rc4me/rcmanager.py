@@ -59,7 +59,6 @@ class RcManager:
             # TODO -- add ability to copy/link directories
             if source.is_dir() or "README" in source.name:
                 continue
-            link = self.dest / f".{source.name}"
             yield link, source
 
     def _init_rc4me_home(self):
